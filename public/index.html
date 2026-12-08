@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7f4" />
+    <meta name="description" content="Calcule o valor do seu frete de forma rápida e simples." />
+    <title>Entrega Certa — Simulador de frete</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="Entrega Certa, página inicial">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M4 9.5 16 4l12 5.5v13L16 28 4 22.5v-13Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m4.8 9.5 11.2 5.2 11.2-5.2M16 15v12" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m11 6.4 12 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <span>entrega<span class="brand-light">certa</span></span>
+      </a>
+      <span class="topbar-note"><span class="status-dot"></span> Cálculo simples, sem surpresas</span>
+    </header>
+
+    <main id="inicio">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="eyebrow-line"></span> SIMULADOR DE FRETE</div>
+        <h1 id="page-title">Sua entrega,<br /><span>do seu jeito.</span></h1>
+        <p>Preencha os detalhes da sua encomenda e descubra o valor do frete em segundos.</p>
+        <div class="intro-meta"><span class="meta-icon" aria-hidden="true">✳</span> Transparente do início ao fim</div>
+      </section>
+
+      <section class="calculator" aria-label="Calculadora de frete">
+        <form id="shipping-form" novalidate>
+          <div class="form-heading">
+            <div><span class="step-label">01 <i></i> NOVA SIMULAÇÃO</span><h2>Conte sobre a entrega</h2></div>
+            <span class="form-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m3.6 7.7 8.4 4.2 8.4-4.2M12 12v8.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+          </div>
+
+          <div class="field weight-field">
+            <label for="weight">Peso da encomenda</label>
+            <div class="input-wrap"><input id="weight" name="weight" type="number" min="0.01" step="0.01" placeholder="Ex.: 3,5" inputmode="decimal" required /><span class="input-suffix">kg</span></div>
+            <span class="field-hint">Informe o peso total em quilos.</span>
+            <span class="field-error" id="weight-error" role="alert"></span>
+          </div>
+
+          <div class="field region-field">
+            <label for="region">Região de destino</label>
+            <div class="select-wrap">
+              <select id="region" name="region" required>
+                <option value="" selected disabled>Selecione uma região</option>
+                <option value="sul">Sul — R$ 10,00</option>
+                <option value="sudeste">Sudeste — R$ 10,00</option>
+                <option value="centro-oeste">Centro-Oeste — R$ 15,00</option>
+                <option value="norte">Norte — R$ 20,00</option>
+                <option value="nordeste">Nordeste — R$ 20,00</option>
+              </select>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <span class="field-error" id="region-error" role="alert"></span>
+          </div>
+
+          <fieldset class="field delivery-field">
+            <legend>Tipo de entrega</legend>
+            <div class="delivery-options">
+              <label class="delivery-card"><input type="radio" name="delivery" value="normal" checked /><span class="radio-ui"></span><span class="delivery-copy"><strong>Normal</strong><small>Valor padrão</small></span><span class="delivery-tag">PADRÃO</span></label>
+              <label class="delivery-card"><input type="radio" name="delivery" value="expressa" /><span class="radio-ui"></span><span class="delivery-copy"><strong>Expressa</strong><small>Mais rapidez na entrega</small></span><span class="delivery-tag express-tag">+50%</span></label>
+            </div>
+          </fieldset>
+
+          <button class="calculate-button" type="submit"><span>Calcular frete</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <p class="form-footnote"><span aria-hidden="true">⌑</span> O cálculo é feito na hora e sem compromisso.</p>
+        </form>
+
+        <aside class="result-card" id="result-card" aria-live="polite" aria-atomic="true">
+          <div class="result-top"><span class="result-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="result-kicker" id="result-kicker">SEU RESULTADO</span></div>
+          <div class="result-empty" id="result-empty"><span class="empty-art" aria-hidden="true"><svg viewBox="0 0 176 142" fill="none"><path d="M25 120h126" stroke="#DDE5DF" stroke-width="2" stroke-linecap="round"/><path d="M53 54.5 87 38l35 16.5v40L87 111 53 94.5v-40Z" fill="#EEF3EE" stroke="#9BB4A1" stroke-width="2" stroke-linejoin="round"/><path d="m55 55 32 15.5L120 55M87 71v39" stroke="#9BB4A1" stroke-width="2" stroke-linejoin="round"/><path d="M67 48 99 63.5" stroke="#9BB4A1" stroke-width="2" stroke-linecap="round"/><circle cx="130" cy="43" r="16" fill="#E5F1E7"/><path d="M130 35v9l6 3" stroke="#6B9B75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 40h8m-4-4v8m90 60h7m-3.5-3.5v7" stroke="#C2D3C5" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Seu frete aparece aqui</h3><p>Escolha as opções ao lado<br />para ver o valor da entrega.</p></div>
+          <div class="result-details" id="result-details" hidden>
+            <p class="total-label">VALOR TOTAL DO FRETE</p><p class="total-value" id="total-value">R$ 0,00</p><p class="total-description" id="total-description">Entrega normal para o Sul</p>
+            <div class="result-divider"></div><p class="breakdown-title">DETALHAMENTO</p>
+            <div class="breakdown-row"><span>Frete base <small id="base-region">Sul</small></span><strong id="base-value">R$ 10,00</strong></div>
+            <div class="breakdown-row"><span>Adicional por peso <small id="weight-detail">0 kg excedentes</small></span><strong id="weight-value">R$ 0,00</strong></div>
+            <div class="breakdown-row" id="express-row" hidden><span>Entrega expressa <small>50% sobre o subtotal</small></span><strong id="express-value">R$ 0,00</strong></div>
+            <p class="result-note"><span aria-hidden="true">✓</span> Valor calculado com transparência.</p>
+          </div>
+          <div class="rules-note"><span class="rules-icon" aria-hidden="true">i</span><span>Até <strong>5 kg</strong>, sem adicional.<br />Acima disso, <strong>R$ 2,00</strong> por kg excedente.</span></div>
+        </aside>
+      </section>
+
+      <footer class="page-footer"><span>ENTREGA CERTA <i>·</i> SIMULADOR DE FRETE</span><span>Um envio mais tranquilo começa por aqui.</span></footer>
+    </main>
+  </body>
+</html>

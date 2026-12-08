@@ -1,0 +1,14 @@
+{
+  "name": "simulador-de-frete",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "cy:open:chrome": "npx cypress open --browser chrome",
+    "cy:run:chrome": "npx cypress run --browser chrome"
+  },
+  "devDependencies": {
+    "cypress": "^16.5.0"
+  }
+}
